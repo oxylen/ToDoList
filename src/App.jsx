@@ -4,14 +4,9 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
-function ToDo(){
+function ToDo({todo, date}){
   return (
-    <ul>
-      <li>vaisselle</li>
-      <li>ménage</li>
-      <li>lessive</li>
-      <li>cuisine</li>
-    </ul>
+    <li>{todo} - {date}</li>
   )
 }
 
@@ -21,7 +16,11 @@ function App() {
     <>
       <h1>ma ToDoList</h1>
       <h2>{DATE.toLocaleString()}</h2>
-      <ToDo />
+      <ul>
+        <ToDo todo={"cuisine"} date={"25/05/26"}/>
+        <ToDo todo={"ménage"} date={"26/05/26"}/>
+        <ToDo todo={"lessive"} date={"27/05/26"}/>
+      </ul>
     </>
   )
 }
