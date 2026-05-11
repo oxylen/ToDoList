@@ -4,22 +4,57 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
-const TODOS = [{todo: "cuisine", date: "25/05/26"},
-                {todo: "ménage", date: "26/05/26"},
-                {todo: "lessive", date: "27/05/26"}]
+const TODOS = [{todo: "cuisine", date: "25/05/26", checked: true},
+                {todo: "ménage", date: "26/05/26", checked: true},
+                {todo: "lessive", date: "27/05/26", checked: false}]
 
-function ToDo({todo, date}){
+function ToDo({todo}){
+  if(todo.checked){
+    return (
+      <li className='green'>
+        <input type="checkbox" defaultChecked/>
+        {todo.todo} - {todo.date}
+      </li>
+    )
+  }
   return (
-    <li>{todo} - {date}</li>
+  <li className='orange'>
+    {todo.todo} - {todo.date}
+  </li>
+)
+}
+
+function TodoTernaire({todo}){
+  return (
+    todo.checked ? <li className='green'><input type="checkbox" defaultChecked/>{todo.todo} - {todo.date}</li> :   <li className='orange'>{todo.todo} - {todo.date}</li>
+  )
+}
+
+function TodoAnd({todo}){
+  return (
+    <li>
+      {todo.todo} - {todo.date}
+      {todo.checked && " ✓"}
+    </li>
   )
 }
 
 function App() {
   const DATE = new Date()
   const LIST_TASK = []
+  const LIST_TASK_2 = []
+  const LIST_TASK_3 = []
 
   TODOS.forEach(task => {
-    LIST_TASK.push(<ToDo key={(TODOS.indexOf(task))} todo={task.todo} date={task.date}/>)
+    LIST_TASK.push(<ToDo key={(TODOS.indexOf(task))} todo={task}/>)
+  })
+
+  TODOS.forEach(task => {
+    LIST_TASK_2.push(<TodoTernaire key={(TODOS.indexOf(task))} todo={task}/>)
+  })
+
+  TODOS.forEach(task => {
+    LIST_TASK_3.push(<TodoAnd key={(TODOS.indexOf(task))} todo={task}/>)
   })
 
   return( 
@@ -28,6 +63,8 @@ function App() {
       <h2>{DATE.toLocaleString()}</h2>
       <ul>
         {LIST_TASK}
+        {LIST_TASK_2}
+        {LIST_TASK_3}
       </ul>
     </>
   )
