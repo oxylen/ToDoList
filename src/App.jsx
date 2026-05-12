@@ -1,29 +1,43 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
-const TODOS = [{todo: "cuisine", date: "25/05/26", checked: true},
-                {todo: "ménage", date: "26/05/26", checked: true},
-                {todo: "lessive", date: "27/05/26", checked: false}]
+const TODOS = [{todo: "cuisine", date: "25/05/26", checked: true, heure: 5, categorie: "nourriture"},
+                {todo: "ménage", date: "26/05/26", checked: true, heure: 3, categorie: "entretien"},
+                {todo: "lessive", date: "27/05/26", checked: false, heure: 7, categorie: "entretien"}]
 
-function ToDo({todo}){
+function ToDo({todo, heureRestante}){
+
+  const [heure, setHeure] = useState(heureRestante)
+
   function handleClick(){
-    alert(todo.todo)
+    // alert(todo.todo)
+  }
+
+  function handleClickMinus(){
+    if(heure>0){
+      setHeure(heure - 1)
+    }
+  }
+
+  function handleClickPlus(){
+    setHeure(heure + 1)
   }
 
   if(todo.checked){
     return (
       <li className='green' onClick={handleClick}>
+        <button onClick={handleClickMinus}>-</button>
+        <button onClick={handleClickPlus}>+</button>
         <input type="checkbox" defaultChecked/>
-        {todo.todo} - {todo.date}
+        {todo.todo} - {todo.date} - temps restant : {heure} heures
       </li>
     )
   }
   return (
   <li className='orange' onClick={handleClick}>
-    {todo.todo} - {todo.date}
+    <button onClick={handleClickMinus}>-</button>
+    <button onClick={handleClickPlus}>+</button>
+    {todo.todo} - {todo.date} - temps restant : {heure} heures
   </li>
 )
 }
@@ -58,13 +72,27 @@ function Form({onSubmit}){
 }
 
 function App() {
+
+  const [nourriture, setNourriture] = useState(true)
+  const [entretien, setEntretien] = useState(true)
+
   const DATE = new Date()
   const LIST_TASK = []
   // const LIST_TASK_2 = []
   // const LIST_TASK_3 = []
 
-  TODOS.forEach(task => {
-    LIST_TASK.push(<ToDo key={(TODOS.indexOf(task))} todo={task}/>)
+  // TODOS.forEach(task => {
+  //   LIST_TASK.push(<ToDo key={(TODOS.indexOf(task))} todo={task} heureRestante={task.heure}/>)
+  // })
+
+  const TODOLIST = TODOS.filter(element => {
+    if( element.categorie == 'nourriture' && !nourriture == true ){ return false }
+    if( element.categorie == 'entretien' && !entretien == true ){ return false }
+    return true
+  })
+
+  TODOLIST.forEach(task => {
+    LIST_TASK.push(<ToDo key={(TODOLIST.indexOf(task))} todo={task} heureRestante={task.heure}/>)
   })
 
   // TODOS.forEach(task => {
@@ -92,6 +120,10 @@ function App() {
         {/* {LIST_TASK_2}
         {LIST_TASK_3} */}
       </ul>
+      <section>
+        Nourriture <input type="checkbox" name="nourriture" id="nourriture" checked={nourriture} onChange={()=>setNourriture(!nourriture)}/>
+        Entretien <input type="checkbox" name="entretien" id="entretien" checked={entretien} onChange={()=>setEntretien(!entretien)}/>
+      </section>
       <Form onSubmit={(event)=>handleSubmit(event)}/>
     </>
   )
